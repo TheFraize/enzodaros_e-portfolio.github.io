@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enzo Da Ros — ePortfolio | Élève-Ingénieur Électronique INP-ENSEEIHT</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f2942;
+      --accent: #0284c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --tag-bg: #e0f2fe;
+      --tag-text: #0369a1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation 6 onglets N7 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    /* Layout principal */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h1 { font-size: 1.9rem; color: var(--primary); margin-bottom: 0.4rem; }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    h3 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.4rem; }
+    p { margin-bottom: 0.85rem; }
+
+    /* Hero / Welcome */
+    .hero {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      background: #e2e8f0;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn.secondary {
+      background: var(--primary);
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Grilles & Cartes */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #fcfdfe;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+    .placeholder {
+      border: 1.5px dashed #94a3b8;
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      color: #475569;
+      font-size: 0.92rem;
+    }
+    ul { margin-left: 1.2rem; margin-bottom: 0.75rem; }
+    li { margin-bottom: 0.35rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.5rem;
+    }
+
+    @media (max-width: 650px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+      .btn-group { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">Enzo DA ROS — ePortfolio</div>
+    <nav>
+      <a href="#welcome">Welcome</a>
+      <a href="#engineering">Engineering Course</a>
+      <a href="#mobility">International Mobility</a>
+      <a href="#sustainability">Sustainability & Civic</a>
+      <a href="#activities">Sport & Activities</a>
+      <a href="#career">PPP & Career</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. WELCOME -->
+  <section id="welcome">
+    <div class="hero">
+      <img src="photo.jpg" alt="Photo de profil Enzo Da Ros" class="avatar" onerror="this.style.display='none'" />
+      <div>
+        <h1>Enzo DA ROS</h1>
+        <div class="subtitle">Élève-Ingénieur M1 Électronique (Département EEEA) — Toulouse INP-ENSEEIHT</div>
+        <p>
+          Passionné par l'électronique analogique/RF, les systèmes embarqués et les secteurs des transports (aéronautique, spatial, automobile, ferroviaire), je recherche un <strong>stage Assistant Ingénieur de 8 à 12 semaines à partir de juin 2027</strong>.
+        </p>
+        <div class="btn-group">
+          <a href="cv_fr.pdf" class="btn" target="_blank">Télécharger CV (FR)</a>
+          <a href="cv_en.pdf" class="btn secondary" target="_blank">Download Resume (EN)</a>
+          <a href="https://www.linkedin.com" class="btn outline" target="_blank">Profil LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.75rem;">
+      <h3>Elevator Pitch Video (2–3 min in English — Unique Value Proposal)</h3>
+      <div class="placeholder">
+        <strong>[À compléter]</strong> Intègre ici le lien YouTube (non répertorié) ou la vidéo de ton pitch de 2 à 3 minutes en anglais (Présent + bref Passé + Projet Futur).
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ENGINEERING COURSE -->
+  <section id="engineering">
+    <h2>2. Engineering Course & Technical Projects</h2>
+    <p>
+      <strong>Formation :</strong> Diplôme d'Ingénieur INP-ENSEEIHT (2025–2028) — Département Électronique, Énergie Électrique et Automatique (EEEA). Parcours précédent : CPGE MPSI/MP au Lycée Bellevue (Grand Admissible CCINP 2025).
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Émetteur optique infrarouge (en binôme)</h3>
+        <div class="meta">Automne 2026 — M1 Électronique</div>
+        <ul>
+          <li>Architecture analogique : filtre actif passe-bande avec pré-accentuation (50 Hz–6 kHz), VCO astable commandé en courant (porteuse 200 kHz) et commande MOSFET d'une DEL IR (50 mA).</li>
+          <li>Validation PSpice (fréquentiel, Monte-Carlo), bilan de liaison optique, routage PCB et mesures à l'oscilloscope.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Analogique</span><span class="tag">PSpice</span><span class="tag">Routage PCB</span><span class="tag">Oscilloscope</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Moniteur cardiaque optique — PPG (groupe de 4)</h3>
+        <div class="meta">Printemps 2026 — L3 Électronique</div>
+        <ul>
+          <li>Chaîne d'acquisition : capteur SFH7070, amplification différentielle (SNR ≈ 71 dB), filtrage Sallen-Key (0,13–10 Hz), échantillonneur-bloqueur (100 Hz) et CAN simple rampe 8 bits.</li>
+          <li>Traitement numérique sous MATLAB : analyse spectrale (Welch), filtrage RII (Chebyshev II), extraction BPM / âge vasculaire (APG) et tests de Neyman-Pearson.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Chaîne d'instrumentation</span><span class="tag">MATLAB</span><span class="tag">Traitement du signal</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Système logique sur FPGA & Simulation RF</h3>
+        <div class="meta">L3 – M1</div>
+        <ul>
+          <li>Synthèse de fonctions combinatoires et de machines d'états sous Quartus Prime, validation matérielle sur carte FPGA DE1.</li>
+          <li>Programmation C/C++ et simulation de circuits RF sous ADS.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">VHDL</span><span class="tag">FPGA DE1</span><span class="tag">Quartus Prime</span><span class="tag">ADS</span><span class="tag">C/C++</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Chambre à brouillard (TIPE)</h3>
+        <div class="meta">CPGE MP — 2025</div>
+        <ul>
+          <li>Conception d'un dispositif expérimental de visualisation du rayonnement ionisant (trajectoires de muons et d'électrons).</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Physique expérimentale</span><span class="tag">Instrumentation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERNATIONAL MOBILITY -->
+  <section id="mobility">
+    <h2>3. International Mobility</h2>
+    <p>
+      Dans le cadre de la validation du diplôme d'ingénieur (mobilité internationale obligatoire de 17 semaines en S9), voici mes pistes de projets à l'étranger alignées avec mes entretiens mentors :
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Piste 1 — Stage R&D en Systèmes Embarqués / RF</h3>
+        <div class="meta">Semestre S9 (17 semaines) — Europe / Amérique du Nord</div>
+        <p class="placeholder"><strong>[À compléter]</strong> Précise le pays/entreprise cible (ex. secteur spatial ou aéronautique) et le lien avec ton role model n°1.</p>
+      </div>
+      <div class="card">
+        <h3>Piste 2 & 3 — Semestre académique ou Stage industriel</h3>
+        <div class="meta">Langues : Anglais (B2), Allemand & Espagnol (Notions)</div>
+        <p class="placeholder"><strong>[À compléter]</strong> Décris tes deux autres options de mobilité internationale (universités partenaires N7 ou entreprises) et ta progression en langues.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SUSTAINABILITY & CIVIC ENGAGEMENT -->
+  <section id="sustainability">
+    <h2>4. Sustainability & Civic Engagement</h2>
+    <p>
+      Engagement citoyen et Responsabilité Sociétale des Entreprises (40 h à valider entre le S5 et le S9) :
+    </p>
+    <div class="placeholder">
+      <strong>[À compléter]</strong> Présente ici tes actions associatives, tutorat, bénévolat ou projets liés à la transition écologique/numérique responsable (ainsi que ton futur poster RSE en anglais en S9).
+    </div>
+  </section>
+
+  <!-- 5. SPORT & OTHER ACTIVITIES -->
+  <section id="activities">
+    <h2>5. Sport & Other Activities</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Centres d'intérêt technologiques & Transports</h3>
+        <p>Intérêt marqué pour l'ingénierie des transports (aéronautique, spatial, automobile, ferroviaire) et les architectures embarquées/communicantes (options 3A envisagées : <em>Systèmes communicants</em> ou <em>Intégration de systèmes</em>).</p>
+      </div>
+      <div class="card">
+        <h3>Sport & Vie associative</h3>
+        <p class="placeholder"><strong>[À compléter]</strong> Ajoute tes pratiques sportives, engagements clubs N7 ou loisirs personnels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CAREER DEVELOPMENT / PPP -->
+  <section id="career">
+    <h2>6. Career Development & PPP Career Project</h2>
+
+    <div class="card" style="margin-bottom: 1.25rem;">
+      <h3>Expérience Professionnelle : Stage Projet — Formula Student ENSEEIHT</h3>
+      <div class="meta">Juin – Juillet 2026 (6 semaines) — Toulouse</div>
+      <ul>
+        <li><strong>Relance technique et matérielle</strong> du projet de monoplace étudiante.</li>
+        <li><strong>Rétro-ingénierie & datasheets :</strong> mesures sur les composants électroniques et pièces mécaniques existants, rédaction de fiches techniques de référence.</li>
+        <li><strong>Approvisionnement & fabrication :</strong> analyse de datasheets fournisseurs, sourçage de pièces, opérations d'usinage.</li>
+        <li><strong>Structuration d'équipe :</strong> organisation projet et prospection de sponsors/partenaires.</li>
+      </ul>
+      <a href="rapport_formula_student.pdf" class="btn outline" target="_blank">Consulter le bilan de mission (PDF)</a>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Jury PPP Janvier — Support de Présentation</h3>
+        <p>Support visuel (6 à 8 diapositives) présentant ma démarche Design Thinking, mon projet professionnel et mes pistes de stage Assistant Ingénieur (juin 2027).</p>
+        <a href="presentation_ppp.pdf" class="btn" target="_blank">Ouvrir le PPT PPP (PDF)</a>
+      </div>
+
+      <div class="card">
+        <h3>Entretiens Mentors & Role Models (MyJobGlasses / AIN7)</h3>
+        <div class="placeholder">
+          <strong>[À compléter]</strong> Synthétise ici les 3 profils d'ingénieurs rencontrés (poste, secteur, conseils clés) et ajoute le lien vers tes comptes rendus d'entretiens.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Enzo DA ROS — Toulouse INP-ENSEEIHT (M1 Électronique) • Hébergé sur GitHub Pages
+</footer>
+
+</body>
+</html>
